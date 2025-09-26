@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitals Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin: 15px 0;
+      gap: 30px;
+    }
+
+    .tabs span {
+      font-size: 16px;
+      cursor: pointer;
+      color: grey;
+    }
+
+    .tabs .active {
+      font-weight: bold;
+      color: #000;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card h3 {
+      margin: 5px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .card span {
+      color: grey;
+      font-size: 14px;
+    }
+
+    .alert-box {
+      margin: 20px;
+      padding: 15px;
+      background: #fff9c4;
+      border-radius: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .alert-box i {
+      color: orange;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <span style="color: blue; cursor:pointer;">&#8592;</span>
+    <h2>Vitals Dashboard</h2>
+    <span style="color: grey;">&#8942;</span>
+  </header>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <span class="active">VITALS</span>
+    <span>PHYSIOLOGICAL</span>
+    <span>MENTAL</span>
+  </div>
+
+  <!-- Grid cards -->
+  <div class="grid">
+    <div class="card">
+      <h3>Heart Rate</h3>
+      <span>bpm</span>
+      <canvas id="heartRateGauge"></canvas>
+    </div>
+    <div class="card">
+      <h3>Breathing</h3>
+      <span>brpm</span>
+      <canvas id="breathingGauge"></canvas>
+    </div>
+    <div class="card">
+      <h3>Systolic</h3>
+      <span>mmHg</span>
+      <canvas id="systolicGauge"></canvas>
+    </div>
+    <div class="card">
+      <h3>Diastolic</h3>
+      <span>mmHg</span>
+      <canvas id="diastolicGauge"></canvas>
+    </div>
+  </div>
+
+  <!-- Alert -->
+  <div class="alert-box">
+    <i>⚠️</i>
+    <p>
+      For Investigational Use Only. These numbers are only estimates 
+      and are not a substitute for a health care professional's judgment.
+    </p>
+  </div>
+
+  <!-- JS for Gauges -->
+  <script>
+    function createGauge(id, value, min, max, color) {
+      new Chart(document.getElementById(id), {
+        type: 'doughnut',
+        data: {
+          datasets: [{
+            data: [value - min, max - value],
+            backgroundColor: [color, '#eee'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '70%',
+          rotation: -90,
+          circumference: 180,
+          plugins: {
+            tooltip: { enabled: false },
+            legend: { display: false },
+          }
+        },
+        plugins: [{
+          id: 'text',
+          beforeDraw: (chart) => {
+            const {width} = chart;
+            const ctx = chart.ctx;
+            ctx.restore();
+            ctx.font = "bold 18px Arial";
+            ctx.fillStyle = "#333";
+            ctx.textBaseline = "middle";
+            const text = value.toFixed(0);
+            const textX = Math.round((width - ctx.measureText(text).width) / 2);
+            const textY = chart._metasets[0].data[0].y + 40;
+            ctx.fillText(text, textX, textY);
+            ctx.save();
+          }
+        }]
+      });
+    }
+
+    // Values từ Flutter
+    createGauge("heartRateGauge", 72, 40, 180, "red");
+    createGauge("breathingGauge", 18, 10, 40, "blue");
+    createGauge("systolicGauge", 120, 80, 180, "green");
+    createGauge("diastolicGauge", 80, 50, 120, "orange");
+  </script>
+</body>
+</html>

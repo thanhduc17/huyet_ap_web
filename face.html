@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Face Measurement</title>
+    <link rel="stylesheet" href="css/face.css" />
+    <!-- Thêm icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h2 class="title">Face Measurement</h2>
+        <p class="subtitle">Chọn cách bạn muốn sử dụng</p>
+
+        <!-- Nút chọn -->
+        <div class="options">
+          <button id="chooseCamera" class="option-btn">
+            <i class="fas fa-video"></i> Quay video
+          </button>
+          <button id="chooseUpload" class="option-btn">
+            <i class="fas fa-upload"></i> Upload video
+          </button>
+        </div>
+
+        <!-- QUAY VIDEO -->
+        <div id="cameraSection" class="camera-screen hidden">
+          <video id="camera" autoplay playsinline muted></video>
+          <button id="skipBtn" class="skip-btn">
+            <i class="fas fa-forward"></i> Skip
+          </button>
+          <div class="bottom-panel">
+            <p class="measuring">
+              <i class="fas fa-spinner fa-spin"></i> Measuring... Please hold
+              still
+            </p>
+            <div id="progressCircle" class="progress-circle">
+              <span id="countdown">15</span>s
+            </div>
+          </div>
+        </div>
+
+        <!-- UPLOAD VIDEO -->
+        <div id="uploadSection" class="upload-section hidden">
+          <h3><i class="fas fa-folder-open"></i> Tải video từ máy của bạn</h3>
+          <form
+            id="uploadForm"
+            action="/upload"
+            method="POST"
+            enctype="multipart/form-data"
+          >
+            <input
+              type="file"
+              id="videoInput"
+              name="video"
+              accept="video/*"
+              required
+            />
+            <video id="previewVideo" class="hidden" controls></video>
+            <button type="submit" class="option-btn">
+              <i class="fas fa-check-circle"></i> Upload & Xử lý
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/face.js"></script>
+  </body>
+</html>
